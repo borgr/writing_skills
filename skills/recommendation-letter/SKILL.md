@@ -42,11 +42,17 @@ or skill repository, since they span every letter the writer writes:
 - **`writer.local.md`** — the writer's profile:
   - comparison pools (who, how many, at what level, since when, where some went);
   - the "about the writer" text they use;
+  - the verdict ladder: the writer's own opening and closing phrases, ordered by strength,
+    with the rank each rung requires (*Place the verdict phrase on your own ladder*);
   - LaTeX conventions (template, candidate macros such as `\fname`);
   - standing preferences (e.g. whether to bold the rank sentence).
 - **`ledger.local.md`** — the rank ledger: one line per letter with a pseudonym, the
-  date, the call, the rank sentence given. Used to warn when the same top rank goes to several
-  candidates in a cycle, and to keep a candidate's rank the same across calls.
+  date, the call, the ladder rung of its opening, the rank sentence given, and the pool's level
+  (students, PhD candidates, experienced PhD researchers, postdocs). Used to warn when the same
+  top rank goes to several candidates in a cycle, to keep a candidate's rank the same across
+  calls, and to keep the writer's letters in the order the writer ranks the candidates.
+  Record every letter at Close without waiting to be asked; a ledger with gaps cannot check
+  consistency.
 
 **Never store candidate personal data in memory** — no names, grades, or the brag sheet. Letters
 stay in the writer's own files. If the writer pastes identifiable records, say what will and will
@@ -156,7 +162,7 @@ unanswered). Names, addressees and template text are Step 2, never Level 0.
 | Level | Asks | Entries |
 |---|---|---|
 | 0 Genre and call | Right stance? A hard call rule broken? | *Know which genre…*, *Obey the call…* |
-| 1 Verdict and calibration | Does paragraph 1 carry the verdict? Is the rank rationed and reproducible? Does the writer paragraph calibrate? Would the verdict survive the swap test? | *The first paragraph…*, *A rank is believed…*, *Your credentials calibrate…*, *Swap the candidate…* |
+| 1 Verdict and calibration | Does paragraph 1 carry the verdict? Is the rank rationed and reproducible? Does the opening phrase sit on the rung the rank earns? Does the writer paragraph calibrate? Would the verdict survive the swap test? | *The first paragraph…*, *A rank is believed…*, *Place the verdict phrase…*, *Your credentials calibrate…*, *Swap the candidate…* |
 | 2 Evidence | Do the claims the reader acts on have stories only the writer could tell? Is the research described and translated? Is anything the genre expects missing? | *A claim the reader acts on…*, *Describe the research…*, *Say what the file cannot*, *The close reader…* |
 | 3 Selection | Weak claims diluting strong ones? Hedges, negatives, faint praise? Tailoring real? Length earned? | *Cut claims, not evidence*, *No hedges…*, *Tailor the evidence…*, *Length follows evidence* |
 | 4 Voice | All claims traceable? Generic paragraphs? Culture calibration? | *Keep the letter yours*, *Explicit for American readers…* |
@@ -176,8 +182,15 @@ issue per edit*. A sentence that moves belongs to the group of the passage it mo
 **Budget:** at most five findings per level per round. If there are more, give the five that
 change the most for the reader and say how many remain.
 
-**No ledger yet?** The check that a top rank was not given to others this cycle cannot run
-from memory. Ask the writer which ranks they gave recently, and offer to start the ledger.
+**No ledger yet?** Build it from the writer's past letters before asking them to remember. Look
+where their letters live (Overleaf clones, a letters folder), read each letter's opening phrase,
+rank sentence and pool, and write one pseudonymous line per letter. Show the result and ask only
+what the letters do not say. The same pass fills the verdict ladder in `writer.local.md`.
+
+**Place the candidate among the writer's others.** Ask where this candidate sits relative to
+the ledger's candidates ("below the faculty letter, above the two fellowship letters"). Then
+check that the opening rung and the rank sentence keep that order (*Place the verdict phrase on
+your own ladder*).
 
 ### Finding format
 
@@ -243,8 +256,8 @@ student"), and notes, headers and page breaks only show in the output. Compare t
 with the version before your edits: an edit that pushes the signature block onto a page of its
 own needs a tighter wording, not a new page.
 
-Report what changed by level, what was deferred, and, if a rank was given, offer to record it in
-the ledger. Offer the next level down if findings remain there.
+Report what changed by level and what was deferred, and record the letter's rung, rank
+sentence and pool level in the ledger. Offer the next level down if findings remain there.
 
 ---
 
@@ -253,7 +266,8 @@ the ledger. Offer the next level down if findings remain there.
 1. **Writer profile.** If missing, ask once for the comparison pools and the "about the writer"
    text; store them in `~/.claude/recommendation-letter/writer.local.md`.
 2. **Intake.** Genre, call text and cap, reader (field, country), deadline, the candidate's
-   materials (CV, statement, the call) and the writer's own notes. Use the candidate's
+      materials (CV, statement, the call), the other writers and what each covers, and the
+   writer's own notes. Use the candidate's
    materials as **evidence**, never as prose; if the writer has a student-drafted letter, treat
    it the same way.
 3. **Evidence inventory.** Before drafting, list with the writer:
@@ -263,9 +277,13 @@ the ledger. Offer the next level down if findings remain there.
    - the genre's expected items from `letter-types.md`, and which the writer cannot assess;
    - at most one real limitation, for a junior candidate, if the writer wants one.
    A claim without evidence does not enter the draft; ask for the evidence or drop the claim.
-4. **Draft** into the writer's template, in the order: relationship and verdict; evidence
-   paragraphs; the one tailored paragraph for the call; the limitation if any; the closing
-   verdict. Use the writer's own phrases from the inventory.
+4. **Scaffold, then draft.** Before any prose, put the inventory into the template as comments,
+   one block per paragraph: what is known (with sources) and what is missing, marked by who must
+   supply it (the writer, the candidate). The writer fills gaps in the file they already edit.
+   Then draft into the template in the order: relationship and verdict; evidence paragraphs; the
+   one tailored paragraph for the call; the limitation if any; the closing verdict. Use the
+   writer's own phrases from the inventory, and mark every gap with a visible placeholder macro
+   (`\newcommand{\ph}[1]{\textcolor{red}{[#1]}}`) that the checker reports until it is gone.
 5. **Revise the draft** with the Revise steps, from Level 0. Model drafts carry their own bias
    and genericness; *Swap the candidate, not the words* and *Keep the letter yours* are not
    optional here.
@@ -273,6 +291,10 @@ the ledger. Offer the next level down if findings remain there.
 ## Retarget
 
 Take the existing letter and the new call. Keep the relationship, the stories and **the rank**.
+When the same letter goes to several calls in one cycle, keep one file with a switch
+(`\newif\ifnyu \nyufalse`, then `\ifnyu … \else … \fi` around the recipient and the tailored
+paragraph), so shared paragraphs cannot drift apart; check each version with
+`letter_check.py --set nyu=true`.
 Rewrite the one tailored paragraph so its evidence answers the new call's criteria, fix
 addressee, cap and format, then run Level 0 and the close read against the new genre's expected
 items. Check the ledger: the rank must match.

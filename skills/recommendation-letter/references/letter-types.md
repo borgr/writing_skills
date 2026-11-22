@@ -120,7 +120,8 @@ with the UK course. British readers distrust relentless praise; one considered q
 helps.
 
 **Fulbright.** Feasibility of this project in this host country, preparation, adaptability.
-Answer the form's questions.
+Answer the form's questions. Postdoctoral tracks also weigh benefit to both countries
+(*Tailor the evidence, not the rank*, on criteria that invite generic prose).
 
 ## Israeli calls
 
@@ -156,10 +157,18 @@ be on a path to faculty or research leadership?
 
 **Expected items.** Thesis contributions in technical detail and the candidate's share of
 multi-author work; independence (ideas originated, direction needed, setbacks handled);
-transferable skills; mentoring of juniors; a comparison with your past students or postdocs.
+transferable skills; mentoring of juniors; a comparison with your past students or postdocs; a
+closing forecast of where the candidate will be in a few years, tied to evidence in the letter
+and no stronger than the letter's verdict.
 
 **Pitfalls.** A group effort credited without saying what the candidate did; no word on
 independence; a recycled PhD-admission letter.
+
+**Independent postdoc fellowships** (NYU CDS Faculty Fellow and similar). No host PI; the
+fellow runs their own research and often teaches. The question becomes whether the candidate
+is ready to direct themselves now: lead with independence and mentoring evidence, and compare
+with the program's past fellows where the writer knew them (*A rank is believed only when it is
+rationed and reproducible*, boundary).
 
 ## Faculty jobs
 

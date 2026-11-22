@@ -24,6 +24,15 @@ evaluate the safety of web agents"; "joined industry" became "top venues".
 **Check.** Each fact in an After appears at the strength its source states, and the source is
 named in the finding.
 
+## Opening other people's files while searching
+
+**Observed.** Looking for the writer's earlier letter, the model opened a third party's
+application materials that the writer held in another role (as a reviewer or committee member).
+
+**Check.** Before opening a file found by search, read its folder listing. A folder of another
+person's application materials is confidential to that role; ask before opening any of it,
+and never use it in a letter.
+
 ## Prose tics in suggestions
 
 **Observed in the model's own Afters**, not in the writer's text:

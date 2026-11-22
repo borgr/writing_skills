@@ -131,5 +131,58 @@ class TestComments(unittest.TestCase):
         self.assertNotIn("No hedges; at most one real limitation", entries(rep))
 
 
+
+TWO_CALLS = r"""\documentclass{wisletter}
+\candidate{Dana}{Levi}
+\newif\ifnyu \nyufalse
+\ifnyu
+  \recipient{NYU Fellowship}
+\else
+  \recipient{Fulbright Fellowship}
+\fi
+\begin{document}
+\opening{Dear Committee,}
+
+I recommend \fname{} for the \recto{}. She is the strongest of the 30 MSc students I have advised since 2015.
+
+\ifnyu
+She is ready for an independent position at NYU and its data science community.
+\else
+She will carry her collaborations between Israel and the United States.
+\fi
+
+\closing{Sincerely,}
+\end{document}
+"""
+
+
+class TestSwitches(unittest.TestCase):
+    def test_default_branch(self):
+        rep = run(TWO_CALLS)
+        self.assertIn("Fulbright Fellowship", rep["first_paragraph"])
+        with tempfile.TemporaryDirectory() as d:
+            f = Path(d) / "main.tex"
+            f.write_text(TWO_CALLS, encoding="utf-8")
+            body = " ".join(t for _, t in letter_check.read_body(f))
+        self.assertIn("Israel", body)
+        self.assertNotIn("NYU", body)
+
+    def test_override(self):
+        rep = run(TWO_CALLS, overrides={"nyu": True})
+        self.assertIn("NYU Fellowship", rep["first_paragraph"])
+
+
+class TestPlaceholders(unittest.TestCase):
+    def test_ph_macro_is_residue(self):
+        rep = run(STRONG.replace("She is original", r"\ph{a story} She is original"))
+        self.assertIn("Template residue and names", entries(rep, letter_check.MECH))
+
+    def test_one_of_the_five_most_is_a_rank(self):
+        rep = run(STRONG.replace("she is the strongest of the 30 MSc students I have advised since 2015",
+                                 "of the roughly 100 researchers I worked with over 10 years, she is one of the five most creative"))
+        self.assertNotIn("no rank or comparative claim anywhere in the letter",
+                         [f["what"] for f in rep["findings"]])
+
+
 if __name__ == "__main__":
     unittest.main()

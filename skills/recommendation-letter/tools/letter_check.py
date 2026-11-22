@@ -4,7 +4,7 @@
 Settles only what a pattern can settle and reports it by the level of letter-guide.md that
 owns it. Every finding names the guide entry that gives its reason. Nothing is rewritten.
 
-    python3 letter_check.py main.tex [--cap-words 1000] [--json]
+    python3 letter_check.py main.tex [--cap-words 1000] [--json] [--set nyu=true]
 """
 import argparse
 import json
@@ -38,6 +38,8 @@ STANDOUT = [
     r"\bsurpass\w*", r"\bstands? out\b", r"\brare\b", r"\bfar ahead\b",
     r"\b(well|far) (past|beyond)\b", r"\bhard to compare\b", r"\bnone (of them )?compares?\b",
     r"\b(a )?handful\b", r"\bfewer than\b",
+    r"\b(one of the|among the) (\w+ )?most\b",
+    r"\b(stronger|better|more \w+) than (most|any|all|those)\b",
 ]
 # Advisory only (letter-guide: Swap the candidate, not the words). Schmader 2007; Madera 2009.
 GRINDSTONE = ["hardworking", "hard-working", "hard working", "diligent", "conscientious",
@@ -55,7 +57,8 @@ STEREOTYPE = [r"\bnot (overly )?emotional\b", r"\bfor a (woman|girl|man)\b",
               r"\bdespite being\b", r"\bsurprisingly\b"]
 RESIDUE = [r"\bTODO\b", r"\bXXX\b", r"\bTBD\b", r"\\lipsum", r"\blorem ipsum\b",
            r"\bThis paragraph (describes|is the place|should)\b", r"\bInsert\b",
-           r"<[A-Za-z ]+>", r"\[(candidate|name|program|venue|NAME)\]"]
+           r"<[A-Za-z ]+>", r"\[(candidate|name|program|venue|NAME)\]",
+           r"\\ph\{", r"\\textcolor\{red\}"]
 # Venue or status words: a paper mention with none of these gets a finding
 # (letter-guide: Describe the research, and translate its currency).
 VENUE = [r"\barXiv\b", r"\baccepted\b", r"\bunder review\b", r"\bworkshop\b", r"\bconference\b",
@@ -64,12 +67,12 @@ VENUE = [r"\barXiv\b", r"\baccepted\b", r"\bunder review\b", r"\bworkshop\b", r"
          r"SIGIR|WWW|TACL|JMLR|TMLR|COLING|CHI|UIST|STOC|FOCS|SODA|PLDI|POPL|OSDI|SOSP|"
          r"Nature|Science|PNAS)\b"]
 VENUE += [r"\b(in preparation|in progress|under submission|writing or review|reviewing)\b"]
-PAPER = r"\b(papers?|publications?|findings|preprints?|manuscripts?)\b"
+PAPER = r"\b(papers?|publications?|preprints?|manuscripts?)\b"
 POTENTIAL = [r"\bpotential\b", r"\bfuture\b", r"\bbecome\b", r"\bgrow\w*", r"\bfruits?\b",
              r"\blater on\b", r"\bdevelop into\b", r"\bresearcher\b", r"\bscientist\b"]
 RANK = [r"\btop \d+ ?(%|percent)", r"\bbest\b", r"\bstrongest\b", r"\bone of the\b",
         r"\bamong the\b", r"\bsurpass\w*", r"\bcompare\w*\b", r"\bin my (\d+|\w+) years\b",
-        r"\bI would hire\b", r"\branks?\b"]
+        r"\bI would hire\b", r"\branks?\b", r"\b(stronger|better|more \w+) than\b"]
 POOL = r"\b(\d+|dozens|hundreds)\b[^.]{0,40}\b(students?|people|researchers|"\
        r"interns|postdocs|mentees|candidates|undergraduates)\b"
 WINDOW = r"\b(since (19|20)\d\d|(over|in|during) (the (past|last) )?(\d+|a few|several|two|three|"\
@@ -121,6 +124,48 @@ def _strip_footnotes(text):
         i = k
 
 
+_NEWIF = re.compile(r"\\newif\s*\\if([A-Za-z@]+)")
+
+
+def toggles(src, overrides=None):
+    """Values of the letter's own \\newif switches, as set in the preamble ({name: bool}).
+    A letter kept for two calls uses one (\\ifnyu ... \\else ... \\fi); only the branch
+    that prints should be checked. `overrides` checks the other version."""
+    pre = src.split("\\begin{document}")[0]
+    pre = "\n".join(_strip_comment(l) for l in pre.splitlines())
+    vals = {}
+    for name in _NEWIF.findall(pre):
+        vals[name] = False  # \newif starts false
+        for m in re.finditer(r"\\" + re.escape(name) + r"(true|false)\b", pre):
+            vals[name] = m.group(1) == "true"
+    vals.update(overrides or {})
+    return vals
+
+
+def resolve_ifs(lines, vals):
+    """Blank the lines of inactive branches of the switches in `vals`, keeping line numbers.
+    Handles switches whose \\ifX, \\else and \\fi each sit on their own line."""
+    out, stack = [], []
+    for l in lines:
+        t = _strip_comment(l).strip()
+        m = re.fullmatch(r"\\if([A-Za-z@]+)", t)
+        if m and m.group(1) in vals:
+            stack.append([vals[m.group(1)], True])
+            out.append("")
+            continue
+        if stack and t == "\\else":
+            stack[-1][1] = False
+            out.append("")
+            continue
+        if stack and t == "\\fi":
+            stack.pop()
+            out.append("")
+            continue
+        live = all(v == branch for v, branch in stack)
+        out.append(l if live else "")
+    return out
+
+
 def _detex(text):
     text = re.sub(r"\\(textbf|textit|emph|underline)\{([^{}]*)\}", r"\2", text)
     text = re.sub(r"\\(fname|lname|recto)\{\}", r"\\\1", text)
@@ -129,10 +174,13 @@ def _detex(text):
     return text
 
 
-def read_body(path):
-    """Return [(line_no, text)] for the letter body, comments stripped."""
-    lines = Path(path).read_text(encoding="utf-8").splitlines()
+def read_body(path, overrides=None):
+    """Return [(line_no, text)] for the letter body, comments and inactive branches stripped."""
+    src = Path(path).read_text(encoding="utf-8")
+    lines = src.splitlines()
     is_tex = str(path).endswith(".tex")
+    if is_tex:
+        lines = resolve_ifs(lines, toggles(src, overrides))
     start, end = 0, len(lines)
     if is_tex:
         for i, l in enumerate(lines):
@@ -205,8 +253,8 @@ def _count(lexicon, low):
     return sum(len(re.findall(rf"\b{w}\b", low)) for w in lexicon)
 
 
-def check(path, cap_words=None):
-    body = read_body(path)
+def check(path, cap_words=None, overrides=None):
+    body = read_body(path, overrides)
     paras = paragraphs(body)
     sents = sentences(paras)
     names = candidate_names(path)
@@ -282,8 +330,10 @@ def check(path, cap_words=None):
         # ... or in the sentence after; hypothetical papers ("could have led to papers") have none
         prev = sents[i - 1][1] if i else ""
         nxt = sents[i + 1][1] if i + 1 < len(sents) else ""
-        hypothetical = re.search(r"\b(could|would|might) have\b", s, re.I)
-        if (PAPER_RX.search(s) and not hypothetical
+        hypothetical = re.search(r"\b(could|would|might) have\b|\b(will|soon|plans? to)\b", s, re.I)
+        # a count ("13 papers together") is a tally, not a paper the reader should weigh
+        tally = re.search(r"\b(\d+|dozens of|many) (\w+ )?(papers|publications)\b", s, re.I)
+        if (PAPER_RX.search(s) and not hypothetical and not tally
                 and not any(VENUE_RX.search(x) for x in (s, prev, nxt))):
             out.append(finding(2, "Describe the research, and translate its currency", no,
                                "papers mentioned without venue or status", s))
@@ -331,7 +381,8 @@ def check(path, cap_words=None):
 
     # The one-minute read shows what the reader sees, so expand the template's macros.
     first = paras[0][1] if paras else ""
-    recipient = re.search(r"\\recipient\{([^{}]*)\}", src)
+    live = "\n".join(resolve_ifs(src.splitlines(), toggles(src, overrides)))
+    recipient = re.search(r"\\recipient\{([^{}]*)\}", live)
     for macro, value in (("\\recto", recipient.group(1) if recipient else None),
                          ("\\fname", names[0] if names else None),
                          ("\\lname", names[1] if len(names) > 1 else None)):
@@ -368,8 +419,11 @@ def main(argv=None):
     ap.add_argument("letter")
     ap.add_argument("--cap-words", type=int)
     ap.add_argument("--json", action="store_true")
+    ap.add_argument("--set", action="append", default=[], metavar="SWITCH=true|false",
+                    help="check another version of a letter with \\newif switches, e.g. nyu=true")
     a = ap.parse_args(argv)
-    rep = check(a.letter, a.cap_words)
+    overrides = {k: v.lower() == "true" for k, v in (x.split("=", 1) for x in a.set)}
+    rep = check(a.letter, a.cap_words, overrides)
     print(json.dumps(rep, indent=2, ensure_ascii=False) if a.json else render(rep))
 
 

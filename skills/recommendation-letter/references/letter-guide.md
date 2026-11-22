@@ -15,7 +15,7 @@ fixed without asking.
 | Level | Entries |
 |---|---|
 | [0. Genre and call](#0-genre-and-call) | [Know which genre you are writing](#know-which-genre-you-are-writing) · [Obey the call before anything else](#obey-the-call-before-anything-else) |
-| [1. Verdict and calibration](#1-verdict-and-calibration) | [The first paragraph carries the verdict](#the-first-paragraph-carries-the-verdict) · [A rank is believed only when it is rationed and reproducible](#a-rank-is-believed-only-when-it-is-rationed-and-reproducible) · [Your credentials calibrate, they do not impress](#your-credentials-calibrate-they-do-not-impress) · [Swap the candidate, not the words](#swap-the-candidate-not-the-words) |
+| [1. Verdict and calibration](#1-verdict-and-calibration) | [The first paragraph carries the verdict](#the-first-paragraph-carries-the-verdict) · [A rank is believed only when it is rationed and reproducible](#a-rank-is-believed-only-when-it-is-rationed-and-reproducible) · [Place the verdict phrase on your own ladder](#place-the-verdict-phrase-on-your-own-ladder) · [Your credentials calibrate, they do not impress](#your-credentials-calibrate-they-do-not-impress) · [Swap the candidate, not the words](#swap-the-candidate-not-the-words) |
 | [2. Evidence](#2-evidence) | [A claim the reader acts on needs a story only you could tell](#a-claim-the-reader-acts-on-needs-a-story-only-you-could-tell) · [Describe the research, and translate its currency](#describe-the-research-and-translate-its-currency) · [Say what the file cannot](#say-what-the-file-cannot) · [The close reader looks for what is missing](#the-close-reader-looks-for-what-is-missing) |
 | [3. Selection](#3-selection) | [Cut claims, not evidence](#cut-claims-not-evidence) · [No hedges; at most one real limitation](#no-hedges-at-most-one-real-limitation) · [Tailor the evidence, not the rank](#tailor-the-evidence-not-the-rank) · [Length follows evidence](#length-follows-evidence) |
 | [4. Voice](#4-voice) | [Keep the letter yours](#keep-the-letter-yours) · [Explicit for American readers, not effusive](#explicit-for-american-readers-not-effusive) |
@@ -123,12 +123,51 @@ rank; never write a middling one.
 
 **Boundary.** Do not ration below the truth: in an inflated field, a strict writer who gives
 no rank hurts their own students. The base rate is what lets the reader correct for it.
+A comparison with named people the reader already knows how to rate (people the committee
+admitted, hired or funded, such as the program's past fellows) is the opposite of a celebrity
+comparison: the reader knows the scale exactly. Use it when the writer knew them at the same
+stage, limit it to named dimensions ("mentorship and execution"), say what the writer values in
+them, and look up that each really held the position.
 
 **Why.** The rare explicit placement carries the outcome effect [hirtle-kovner].
 Forced-choice ranks inflate until they stop discriminating — in emergency-medicine standardized
 letters 58% of applicants sat in the top two of four bins [sloe-inflation; shappell2024] — as
 cheap-talk theory predicts [kartik2007; chan2007]. Time-bounded, sized superlatives beat broad
 cohort ranks [fortnow]; famous-name comparisons backfire [leiter-thread].
+
+### Place the verdict phrase on your own ladder
+
+**Defect.** The verdict phrase that opens and closes the letter does not match its rank and
+evidence. A mild opening ("I am pleased to recommend") sits above a top rank, or a top phrase
+("my wholehearted recommendation") sits above no rank at all. Or the writer gives the same top
+phrase to several candidates in a cycle, or two different phrases to one candidate across calls.
+
+**Cue.** Find the opening verdict phrase and the closing one. Place each on the writer's ladder
+in `writer.local.md` and compare its rung with the strength of the rank sentence. Then check the
+ledger for this candidate's earlier letters and for others given the same rung this cycle. A
+phrase that closes every letter the writer writes ("without reservation") sits on no rung.
+
+**Repair.** Pick the highest rung the rank and evidence carry, and no higher. Ask where the
+writer places this candidate among those in the ledger, and keep both the rung and the rank in
+that order: a candidate ranked between two earlier letters opens no lower than the one below and
+no higher than the one above, and on a shared rung the rank sentence carries the order. Ranks
+over pools of different levels do not compare by their numbers (the top 5% of experienced
+researchers can outrank the top 4% of students), so name the pool's level in the rank sentence
+for the reader too. Keep a candidate on one rung across calls. Ration the top rungs the way the
+rank is rationed, and record the rung in the ledger beside the rank. When a letter's rank
+outruns its opening, raise the opening; when the opening outruns the evidence, lower the opening
+or find the evidence.
+
+**Boundary.** No published scale orders these phrases, and readers treat stock openings and
+closings as bookends that carry little. The ladder is the writer's own scale. Its value is that
+a reader who sees several of this writer's letters, or one writer's letters side by side in a
+pool, sees a consistent signal. Never raise the rung to make up for missing evidence or a missing
+rank; the rank sentence is what the reader weighs.
+
+**Why.** Stock bookending phrases "become invisible and meaningless" through overuse
+[psu-schall]; no admissions guidance publishes a phrase scale, and a phrase is as strong as the
+evidence beside it [gradpilot2026]. The rank is what carries the outcome effect
+[hirtle-kovner], so the phrase should agree with it and never stand in for it.
 
 ### Your credentials calibrate, they do not impress
 
@@ -196,7 +235,8 @@ behavior ("labmates asked him to train the group in giving talks"). Prefer the t
 to the most dramatic one, and say it was typical. Numbers only when they calibrate: pool size,
 rank, acceptance rate, adoption.
 
-**Boundary.** Not every adjective needs a story; the claims the reader acts on do. Where
+**Boundary.** Not every adjective needs a story; the claims the reader acts on do. One story
+per such claim is enough; a second on the same claim adds length, not evidence. Where
 contact was thin, write a shorter letter with one sourced observation and say what it
 covers; do not stretch thin contact into narrative.
 
@@ -255,14 +295,18 @@ never mentioned.
 count in the letter, find each counted item and check that the reader can tell it is one of
 them.
 
-**Repair.** Add the item with evidence, or, if the writer cannot assess it, one line saying
-so ("I have not seen her teach"). Name every counted item where the count appears, and refer
-back to the count where an item is described later ("The third paper…").
+**Repair.** Add the item with evidence, or, if the writer cannot assess it, one line saying so
+("I have not seen her teach"). Name every counted item where the count appears, and refer back
+to the count where an item is described later ("The third paper…"). The file is read as a set,
+so ask the candidate who else writes and what each can speak to. Cover what only you saw and
+what the set would otherwise lack (a period no other writer watched, a skill no one else can
+assess), rather than repeat another letter.
 
 **Boundary.** A deliberate silence the writer chose is their call; surface it, do not fill it.
 
 **Why.** Second readers note what was not said [krishnamurthi]; omission reads as a hidden
-negative [fortnow; orzel].
+negative [fortnow; orzel]. Fellowship advisers suggest asking who else writes, so
+the letters do not overlap [georgetown].
 
 ---
 
@@ -298,7 +342,9 @@ asides ("grades are not everything"), or faint praise as the strongest descripto
 
 **Repair.** State what you know directly; delete what you would not stand behind. At most one
 limitation, real, mild and specific, placed late and framed as growth with evidence that it
-is improving — and only for junior candidates. Never invent one.
+is improving — and only for junior candidates. Never invent one, and never pass on one you
+only heard about: the reader takes the letter as testimony, so a limitation is something you
+observed.
 
 **Boundary.** Removing a hedge strengthens a claim, and the claim belongs to the writer: ask,
 never strip silently. Evaluative genres state real limitations plainly. Senior candidates
@@ -320,7 +366,10 @@ moves the rank with the prestige of the target.
 addressed to a different program? Is the rank the same as in the master letter?
 
 **Repair.** Keep a master letter and rewrite one paragraph per call, choosing the evidence
-that answers that call's criteria. The rank stays.
+that answers that call's criteria. The rank stays. A criterion that invites generic prose
+(benefit to both countries, broader impacts, ambassadorial potential) is answered from what the
+candidate already does that serves it; when the writer has no such evidence, one honest line
+beats a paragraph of claims about the importance of science.
 
 **Boundary.** Where the call asks for "rank within our program", answer that question and
 keep it separate from your overall rank.
